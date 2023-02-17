@@ -33,7 +33,7 @@ In editing mode you can edit the contents of pattern rows using Up and Down butt
 
 Note that volume row volume values are relative to instrument volume.
 
-Pressing Back deletes the contents of selected parameter. Long press Ok on note or octave columns to enter release note (triggers ADSR release). You can press Down to change it to `OFF` note (triggers release + immediately cuts the channel, setting the volume to zero).
+Pressing Back deletes the contents of selected parameter. Long press Ok on note or octave columns to enter release note (triggers ADSR release; looks like long horizontal rectangle). You can press Down to change it to `OFF` note (triggers release + immediately cuts the channel, setting the volume to zero).
 
 Tracker remembers the last note, instrument and volume you placed, so if you placed `G-4` and after that press Up on some row with empty note parameter, it will place `G#4`, if you are on octave parameter -- `G-5`. The same applies for instrument and volume, although it would not allow to place an instrument that does not exist.
 
@@ -114,10 +114,10 @@ Resonance: filter resonance (additional amplification of cutoff frequency).
 Type: `NONE` means filter is initialized but not enabled. There are also lowpass, highpass, bandpass and all their possible combinations (as in SID chip).
 
 Ring: enable ring modulation
-Source: ring modulation source channel.
+Source: ring modulation source channel (F = self).
 
 Hard: enable oscillators' hard sync between channels.
-Source: hard sync source channel.
+Source: hard sync source channel (F = self).
 
 Slide retrig: retrigger on slide command. Restarts the instrument even if the note has slide command next to it.
 
@@ -143,9 +143,11 @@ Basically a stolen klystrack program, no more, no less.
 
 Program is executed step by step. There are 16 steps in the program. If no special commands are placed, it just loops through its contents infinitely.
 
-You can create loops, use jump command and a special `HALT`-like command (see effects list below):
+You can create loops, use jump command and a special `HALT`-like command (see effects list below; they are entered by pressing Down on the lefmost digit of instrument program step):
 
 ![https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/instrument_program.png](https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/instrument_program.png)
+
+Unknown commands are displayed as `?xx`. If you keep pressing Up after `Zxx` command you will encounter such commands. Just delete it or go back to valid commands.
 
 ## Effect list ##
 
@@ -181,23 +183,30 @@ _`xx`, `yy` = parameter to command_
 | `ebx` | Fine volume up fade |
 | `ecx` | Cut note at tick x, same as `OFF` note but with optional tick offset |
 | `edx` | Delay the note trigger for x ticks, x should be lower than (song_speed - 1) |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
+| `efx` | Phase rest on tick x (reset oscillator) |
+| `fxx` | In pattern sets song speed, in instrument program sets its program period |
+| `gxx` | Filter cutoff up |
+| `hxx` | Filter cutoff down |
+| `ixx` | Set filter resonance |
+| `jxx` | Filter resonance up |
+| `kxx` | Filter resonance down |
+| `lxx` | Set envelope attack period. If envelope is in attack phase, its speed changes immediately |
+| `mxx` | Set envelope decay period. If envelope is in decay phase, its speed changes immediately |
+| `nxx` | Set envelope sustain level |
+| `oxx` | Set envelope release period. If envelope is in release phase, its speed changes immediately |
+| `pxx` | **Works only in pattern!** Restart instrument program |
+| `rxx` | Set ring modulation source channel (FF = self) |
+| `sxx` | Set hard sync source channel (FF = self) |
+| `txx` | Portamento up xx semitones per tick |
+| `uxx` | Portamento down xx semitones per tick |
+| `Xxx` | Legato (like slide: to instrument retrigger but note changes immediately rather than smoothly) |
+| `yxx` | **Works only in instrument program!** Set absolute arpeggio note (does not depend on what is base note, note in pattern etc.) |
+| `zxx` | Trigger release (works like release note) |
+| **The following commands work only in instrument program!** |
+| `<00` | Loop begin, the parameter is discarded |
+| `>xx` | Loop end, loop xx times |
+| `^xx` | Go to (jump to) step xx |
+| `:FF` | Program end. Its execution is stopped until it is restarted by command or new note trigger. |
 
 # Technicalities #
 
