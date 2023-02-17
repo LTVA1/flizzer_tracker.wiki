@@ -31,6 +31,8 @@ In editing mode you can edit the contents of pattern rows using Up and Down butt
 
 ![https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/pattern_row.png](https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/pattern_row.png)
 
+Note that volume row volume values are relative to instrument volume.
+
 Pressing Back deletes the contents of selected parameter. Long press Ok on note or octave columns to enter release note (triggers ADSR release). You can press Down to change it to `OFF` note (triggers release + immediately cuts the channel, setting the volume to zero).
 
 Tracker remembers the last note, instrument and volume you placed, so if you placed `G-4` and after that press Up on some row with empty note parameter, it will place `G#4`, if you are on octave parameter -- `G-5`. The same applies for instrument and volume, although it would not allow to place an instrument that does not exist.
@@ -132,6 +134,70 @@ PWM depth: depth of the PWM. `FF` means swing between `0` semitone and `FFF` pul
 PWM delay: how many tracker engine ticks to wait from instrument trigger. After this number of ticks passes, the PWM is enabled.
 
 No program restart: do not restart instrument program on instrument trigger.
+
+Program period: How many ticks does it take to advance one program step.
+
+### Instrument program ###
+
+Basically a stolen klystrack program, no more, no less.
+
+Program is executed step by step. There are 16 steps in the program. If no special commands are placed, it just loops through its contents infinitely.
+
+You can create loops, use jump command and a special `HALT`-like command (see effects list below):
+
+![https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/instrument_program.png](https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/instrument_program.png)
+
+## Effect list ##
+
+You can use a bunch of effects in pattern and instrument program, most of them are interchangeable between them (unless stated otherwise).
+
+Some of the commands loosely follow klystrack and original Amiga tracker "standards".
+
+_`xx`, `yy` = parameter to command_
+
+| **Command** | **Description** |
+|:------------|:----------------|
+| `0xx` | set arpeggio note (final played note = played note + arpeggio note + vibrato etc.). `0F0` enables first external note, `0F1` sets second external note. Used as `0xy` in pattern to set external arpeggio notes (x = 1st note, y = 2nd, so `047` with appropriate commands in instrument program makes a classic major chord arpeggio). |
+| `1xx` | portamento up, xx/64th of a semitone per tick |
+| `2xx` | portamento down, xx/64th of a semitone per tick |
+| `3xx` | slide to a note with speed of xx/64th of a semitone per tick |
+| `4xy` | vibrato with speed x and depth y |
+| `5xy` | PWM with speed x and depth y |
+| `6xx` | set pulse width |
+| `7xx` | pulse width down |
+| `8xx` | pulse width up |
+| `9xx` | set filter cutoff |
+| `axy` | Fade volume x steps up and y steps down, `axx` obviously does nothing (fade up and fade down cancel each out if x = y). Note that it caps volume at `0x80` even if before the volume was higher. |
+| `bxx` | Set waveform. `xx` is a binary number where LSB is for noise, the next bit is for pulse etc. So `b03` = pulse + noise. |
+| `cxx` | Set channel volume. |
+| `dxx` | Skip to next pattern, parameter is discarded |
+| `e0x` | `e00` disables filter, `e0x` where x is 1-F enables filter |
+| `e1x` | fine portamento up (x/256th of a semitone, runs only in the first tick of program or pattern step, as all other `exy` effects where applicable) |
+| `e2x` | fine portamento down |
+| `e3x` | set filter mode |
+| `e6x` | **Works only in pattern!** `e60` marks loop begin, `e6x` where x is 1-F marks loop end. Loop runs x times. |
+| `e9x` | Retrigger instrument at tick `x-1`, so `e90` does not work |
+| `eax` | Fine volume down fade |
+| `ebx` | Fine volume up fade |
+| `ecx` | Cut note at tick x, same as `OFF` note but with optional tick offset |
+| `edx` | Delay the note trigger for x ticks, x should be lower than (song_speed - 1) |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
 
 # Technicalities #
 
