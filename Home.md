@@ -8,6 +8,8 @@ Here the basics of how to use Flizzer tracker are collected. Note that some thin
 
 This is a pretty much generic (not including instrument program, because most chiptune trackers go "macros" way) 4-channel chiptune tracker with basic waveforms and effects. It's capabilities are on par with SID chip, although it has one more channel and independent filter on each channel... Okay I am carried away a bit. So it is a real tracker where you can do real **multi-channel** chiptune-like songs, as opposed to [Zero Tracker](https://github.com/DrZlo13/flipper-zero-music-tracker) and Music Beeper. The goal was to make a feature-rich program and fit it on crappy 128x64 pixels display and make the controls using 6 buttons (lol LSDJ moment). Well, it *kinda* works...
 
+Tracker files (modules and settings config file) are in `apps_data/flizzer_tracker` folder on SD card.
+
 ## Main screen ##
 ![https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/main_screen.png](https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/main_screen.png)
 
