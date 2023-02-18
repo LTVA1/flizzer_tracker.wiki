@@ -203,18 +203,18 @@ _`xx`, `yy` = parameter to command_
 | `sxx` | Set hard sync source channel (FF = self) |
 | `txx` | Portamento up xx semitones per tick |
 | `uxx` | Portamento down xx semitones per tick |
-| `Xxx` | Legato (like slide: to instrument retrigger but note changes immediately rather than smoothly) |
+| `Xxx` | Legato (like slide: no instrument retrigger but note changes immediately rather than smoothly) |
 | `yxx` | **Works only in instrument program!** Set absolute arpeggio note (does not depend on what is base note, note in pattern etc.) |
 | `zxx` | Trigger release (works like release note) |
 | **The following commands work only in instrument program!** |
-| `<00` | Loop begin, the parameter is discarded |
+| `<xx` | Loop begin, the parameter is discarded |
 | `>xx` | Loop end, loop xx times |
 | `^xx` | Go to (jump to) step xx |
 | `:FF` | Program end. Its execution is stopped until it is restarted by command or new note trigger. |
 
 # Technicalities #
 
-But how does it work? Well, like flipper wav player! There is an array in RAM used as double buffer. DMA in circular buffer mode loops through the buffer and puts samples into TIM16 compare register which in turn generates a 60 kHz 10-bit PWM signal which is then routed either to internal shitty buzzer or on "3" (aka A6 aka PA6) pin you can find amongst GPIO pins. Connect it to your PC microphone input through a ~400kOhm resistance to have clean sound. Don't plug in any usb cable while listening to/recording this sound, because the common ground or whatever introduces audible noise.
+But how does it work? Well, like flipper wav player! There is an array in RAM used as double buffer. DMA in circular buffer mode loops through the buffer and puts samples into TIM16 compare register which in turn generates a 60 kHz 10-bit PWM signal which is then routed either to internal shitty buzzer or on "3" (aka A6 aka PA6) pin you can find amongst GPIO pins. Connect it to your PC microphone input through a ~400kOhm resistance (or to line in without any resistors) to have clean sound. Don't plug in any usb cable while listening to/recording this sound, because the common ground or whatever introduces audible noise.
 
 So, let's continue with hardware abuse. Obviously, I want to adjust sample rate of sound engine independently from PWM frequency, so for that I am using TIM1. It is the timer that triggers DMA transfers.
 
