@@ -17,7 +17,7 @@ Hold Back to go to the menu where you can exit, load/save song, access settings 
 
 In settings you can change the audio ouput -- internal means that it plays through internal piezo speaker, external means that the signal is on PA6 pin (to record it, connect it directly to LINE IN on your soundcard (better for me, less noise) or to mic input but through ~400 kOhm resistance).
 
-The main screen consists of *pattern editor* (lower half), *sequence editor* (top left) and *song info* (top right). Using these, you edit the song parameters, the patterns, and tewll the tracker in which order you want to play the patterns.
+The main screen consists of *pattern editor* (lower half), *sequence editor* (top left) and *song info* (top right). Using these, you edit the song parameters, the patterns, and tell the tracker in which order you want to play the patterns.
 
 Your current position is indicated by tiny frame with curved borders. To actually edit something, press Ok briefly to switch into editing mode, where the frame is replaced by a box that inverts the color of any text that is inside. To exit edit mode, press Ok again.
 
