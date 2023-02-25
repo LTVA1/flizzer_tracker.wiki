@@ -67,7 +67,7 @@ Rate: displays (and allows to change) song rate (how many ticks are there in one
 
 Volume: displays (and allows to change) tracker master volume. Treat it as simply a volume slider. Large values will lead to clipping and signal inversion (since there is no clipping handling and the value is just overflowing).
 
-Song: this field lets you edit the song name.
+Song: this field lets you edit the song name. Press Up when in editing mode to open the keyboard. 
 
 Inst: this field lets you edit the current instrument name and number.
 
