@@ -59,7 +59,7 @@ Displays various parameters related to song. Editing works as in other places, a
 
 Pattern position: displays the current pattern position. The second number is total pattern length and is changeable in `00-FF` range. **Note:** shrinking and then expanding the pattern again will erase all data beyond the pattern end after shrinking.
 
-Sequence position: displays the current sequence matrix position. The second number is total sequence length and is changeable in `00-FF` range.  **Note:** shrinking and then expanding the pattern again will **NOT** erase any data beyond the pattern end after shrinking.
+Sequence position: displays the current sequence matrix position. The second number is total sequence length and is changeable in `00-FF` range.  **Note:** shrinking and then expanding the sequence again will **NOT** erase any data beyond the pattern end after shrinking.
 
 Speed: displays (and allows to change) song speed (how many ticks it takes to advance one pattern row).
 
