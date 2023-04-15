@@ -13,7 +13,7 @@ Tracker files (modules and settings config file) are in `apps_data/flizzer_track
 ## Main screen ##
 ![https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/main_screen.png](https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/main_screen.png)
 
-Hold Back to go to the menu where you can exit, load/save song, access settings and show help (actually a QR code lol). To exit the menu or help, press back once. You can't exit saving/loading keyboards without typing at least one character and pressing `SAVE` (they are from flipper firmware and I can't tell them to exit when you press Back, sadly, so the only way is to type some garbage there).
+Hold Back to go to the menu where you can exit, load/save song, access settings and show help (actually a QR code lol). When in pattern editing mode, the pattern editor occupies all screen and holding Back brings you to pretty self-explanatory copypaste stuff menu. It treats pattern your cursor is on as current pattern. To exit the menu or help, press back once. You can't exit saving/loading keyboards without typing at least one character and pressing `SAVE` (they are from flipper firmware and I can't tell them to exit when you press Back, sadly, so the only way is to type some garbage there).
 
 In settings you can change the audio ouput -- internal means that it plays through internal piezo speaker, external means that the signal is on PA6 pin (to record it, connect it directly to LINE IN on your soundcard (better for me, less noise) or to mic input but through ~400 kOhm resistance).
 
