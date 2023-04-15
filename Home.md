@@ -79,6 +79,8 @@ Inst: this field lets you edit the current instrument name and number.
 
 This is where the infamous chiptune magic happens. Here you make the instruments using the controls on the left side and the program on the right side.
 
+Hold Back to enter the menu where you can load and save instruments in separate `.fzi` files.
+
 ### Controls ###
 
 Inst: the same as in song info above.
