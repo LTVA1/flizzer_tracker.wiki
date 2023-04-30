@@ -141,6 +141,10 @@ PWM delay: how many tracker engine ticks to wait from instrument trigger. After 
 
 No program restart: do not restart instrument program on instrument trigger.
 
+Sample: enable DPCM sample playback. Sample signal is added to channel signal.
+OENV: override volume envelope. This means that sample will always play at max volume regardless of volume settings and ADSR envelope. It will, however, stop, if it ends (if not looped) or if your ADSR finishes its release phase.
+L: lock to base note. This means sample pitch will not change, so no matter what vibrato/portamento you use or what note you trigger the instrument with, it will always play at maximum sample rate.
+
 Program period: How many ticks does it take to advance one program step.
 
 ### Instrument program ###
@@ -154,6 +158,33 @@ You can create loops, use jump command and a special `HALT`-like command (see ef
 ![https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/instrument_program.png](https://github.com/LTVA1/flizzer_tracker/blob/main/wiki_images/instrument_program.png)
 
 Unknown commands are displayed as `?xx`. If you keep pressing Up after `Zxx` command you will encounter such commands. Just delete it or go back to valid commands.
+
+## Sample editor ##
+
+Here you can import samples from wav files and adjust their settings.
+
+Samples are NES-style DPCM samples so expect that they will sound much much worse than original files. DPCM samples are used because there is too little RAM space available.
+
+Maximum sample rate is 44100 Hz, but sample can play at lower pitch. Max sample rate is at instrument base note, if note is lower sample will play slower. Sample obeys all vibrato/slide/portamento stuff (unless lock to base note flag is set in instrument editor). If note goes higher than instrument base note, sample plays at max sample rate.
+
+Sample can be looped. Start and end points are available. If start point is not at the very beginning, then sample will play this part only once and then loop through the part between loop start and loop end points.
+
+If your sample is large and you set loop start point relatively far from beginning, there will be some freeze time. It is because Flipper needs to calculate delta counter position on loop start point, which means it needs to "play" the sample from the very beginning to the loop start point (because that's how DPCM works: you need to go through all previous steps to know current delta counter value) which it tries to do as fast as it can (not bound by sample rate, obviously), but is still can take several seconds.
+
+Speaking of slow things: wav import is very slow (12 seconds long sample (nearly the longest sample you can use) import takes 1+ minute) because it reads wav file 1 sample at a time which is very slow (see 1st line of SD card benchmark).
+
+While I coded it so you can't import sample which wouldn't fit in RAM, you still may see Flipper crashing when trying to import long sample. This is probably because of fragmentation and I have no power here, so it is as it is. Pay attention to `FREE:` thing on main screen and use samples in such a way that you have at least 20 KiB of RAM free.
+
+So I suggest using samples for drums, short looped synth sounds or very short vocal things. You may layer samples with Flizzer Tracker synth sound, e.g. play snare sample and noise at the same channel so noise would make for lacking high frequencies in the sample (classic NES DPCM sample snare trick).
+
+### Controls ###
+
+Wave: select current sample. Up to 32 samples can be used. To the right you can write sample name.
+Loop: make sample loop.
+Start: loop start point
+End: loop end point
+
+You may notice that length is exactly 8 times larger than sample size in bytes. That's because 1 byte codes 8 consecutive steps of the sample, and start and end loop points are set relatively to steps, not the size in bytes.
 
 ## Effect list ##
 
@@ -201,6 +232,7 @@ _`xx`, `yy` = parameter to command_
 | `nxx` | Set envelope sustain level |
 | `oxx` | Set envelope release period. If envelope is in release phase, its speed changes immediately |
 | `pxx` | **Works only in pattern!** Restart instrument program |
+| `qxx` | Set DPCM sample |
 | `rxx` | Set ring modulation source channel (FF = self) |
 | `sxx` | Set hard sync source channel (FF = self) |
 | `txx` | Portamento up xx semitones per tick |
