@@ -161,6 +161,8 @@ Unknown commands are displayed as `?xx`. If you keep pressing Up after `Zxx` com
 
 ## Sample editor ##
 
+**Sample editor is incomplete and is in dev version only.**
+
 Here you can import samples from wav files and adjust their settings.
 
 Samples are NES-style DPCM samples so expect that they will sound much much worse than original files. DPCM samples are used because there is too little RAM space available.
@@ -232,7 +234,7 @@ _`xx`, `yy` = parameter to command_
 | `nxx` | Set envelope sustain level |
 | `oxx` | Set envelope release period. If envelope is in release phase, its speed changes immediately |
 | `pxx` | **Works only in pattern!** Restart instrument program |
-| `qxx` | Set DPCM sample |
+| `qxx` | **In dev version only** Set DPCM sample |
 | `rxx` | Set ring modulation source channel (FF = self) |
 | `sxx` | Set hard sync source channel (FF = self) |
 | `txx` | Portamento up xx semitones per tick |
