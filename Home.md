@@ -234,7 +234,7 @@ _`xx`, `yy` = parameter to command_
 | `nxx` | Set envelope sustain level |
 | `oxx` | Set envelope release period. If envelope is in release phase, its speed changes immediately |
 | `pxx` | **Works only in pattern!** Restart instrument program |
-| `qxx` | **In dev version only** Set DPCM sample |
+| `qxx` | Set tracker engine rate (in Hz) |
 | `rxx` | Set ring modulation source channel (FF = self) |
 | `sxx` | Set hard sync source channel (FF = self) |
 | `txx` | Portamento up xx semitones per tick |
