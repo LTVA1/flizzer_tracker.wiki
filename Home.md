@@ -239,6 +239,7 @@ _`xx`, `yy` = parameter to command_
 | `sxx` | Set hard sync source channel (FF = self) |
 | `txx` | Portamento up xx semitones per tick |
 | `uxx` | Portamento down xx semitones per tick |
+| `vxx` | Set detune. `v80` is no detune. `v00` is minus one semitone. `vff` is just shy plus one semitone. |
 | `Xxx` | Legato (like slide: no instrument retrigger but note changes immediately rather than smoothly) |
 | `yxx` | **Works only in instrument program!** Set absolute arpeggio note (does not depend on what is base note, note in pattern etc.) |
 | `zxx` | Trigger release (works like release note) |
