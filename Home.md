@@ -242,7 +242,7 @@ _`xx`, `yy` = parameter to command_
 | `vxx` | Set detune. `v80` is no detune. `v00` is minus one semitone. `vff` is just shy plus one semitone. |
 | `Xxx` | Legato (like slide: no instrument retrigger but note changes immediately rather than smoothly) |
 | `yxx` | **Works only in instrument program!** Set absolute arpeggio note (does not depend on what is base note, note in pattern etc.) |
-| `zxx` | Trigger release (works like release note) |
+| `zxx` | Trigger release (works like release note). xx is the tick when release is triggered (can't be larger than `song_speed - 1`) |
 | **The following commands work only in instrument program!** |
 | `<xx` | Loop begin, the parameter is discarded |
 | `>xx` | Loop end, loop xx times |
