@@ -141,10 +141,6 @@ PWM delay: how many tracker engine ticks to wait from instrument trigger. After 
 
 No program restart: do not restart instrument program on instrument trigger.
 
-Sample: enable DPCM sample playback. Sample signal is added to channel signal.
-OENV: override volume envelope. This means that sample will always play at max volume regardless of volume settings and ADSR envelope. It will, however, stop, if it ends (if not looped) or if your ADSR finishes its release phase.
-L: lock to base note. This means sample pitch will not change, so no matter what vibrato/portamento you use or what note you trigger the instrument with, it will always play at maximum sample rate.
-
 Program period: How many ticks does it take to advance one program step.
 
 ### Instrument program ###
